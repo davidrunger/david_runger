@@ -166,7 +166,7 @@ services:
       vector:
         condition: service_started
   logcli:
-    image: grafana/logcli:3.7.10@sha256:5cbaeae992f978540c781ffb1a89da3d35a9bcf8b0679fd9d7808c6047ffdc7e
+    image: grafana/logcli:3.7.11@sha256:b8a8b85ae2c00942a55af065e0c8e38c57f05f868966b7815b0ea3708b93a367
     environment:
       LOKI_ADDR: http://loki:3100
     networks:
