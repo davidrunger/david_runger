@@ -66,7 +66,7 @@ module Features::DownloadHelpers
     Rails.logger.info("[Capybara download] action starting details=#{attempt.inspect}")
     wait_started_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-    browser.downloads.wait(RSpec.configuration.wait_timeout) do
+    browser.await_download(timeout: RSpec.configuration.wait_timeout) do
       action_started_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       action_result = yield
       attempt[:action_duration_seconds] = elapsed_seconds(action_started_at)
