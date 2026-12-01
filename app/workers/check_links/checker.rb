@@ -27,7 +27,7 @@ class CheckLinks::Checker
   URL_STATUS_EXPECTATIONS = [
     [LOGGED_IN_DAVID_RUNGER_DOT_COM_REGEX, 302],
     [REDIRECTING_URL_REGEX, 302],
-    [%r{\Ahttps://github\.com/.+/blob/.+}, [200, 429]],
+    [%r{\Ahttps://github\.com/.+/blob/.+}, [200, 429, 503]],
   ].freeze
 
   def perform(url, page_source_url)
