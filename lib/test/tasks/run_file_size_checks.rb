@@ -4,7 +4,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
   prepend Memoization
   include Test::TaskHelpers
 
-  # file size constraints in kilobytes
+  # file size constraints in kibibytes (KiB)
   CONSTRAINTS = {
     'charts*.js' => (294..304),
     'check_ins*.css' => (10..15),
@@ -46,7 +46,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
       on_failure: -> { record_file_size_check_failures },
       failure_message: -> { file_size_check_failure_message },
     ) do
-      puts("Bundle sizes (in kilobytes): #{assets_and_size_in_kb.inspect}")
+      puts("Bundle sizes (in KiB): #{assets_and_size_in_kib.inspect}")
     end
   end
 
@@ -58,7 +58,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
   end
 
   memoize \
-  def assets_and_size_in_kb
+  def assets_and_size_in_kib
     tracker.
       track_all_asset_sizes(dry_run: true).
       transform_values { it.fdiv(1024).round(2) }
@@ -66,9 +66,9 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
 
   memoize \
   def file_size_violations
-    assets_and_size_in_kb.reject do |asset_name, file_size_in_kb|
+    assets_and_size_in_kib.reject do |asset_name, file_size_in_kib|
       constraint = CONSTRAINTS[asset_name]
-      constraint && constraint.cover?(file_size_in_kb)
+      constraint && constraint.cover?(file_size_in_kib)
     end
   end
 
@@ -81,20 +81,20 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
       end
 
       <<~LOG.squish
-        `#{file_name}` is supposed to be #{constraint.first}-#{constraint.last} kB,
-        but it is #{actual_size} kB
+        `#{file_name}` is supposed to be #{constraint.first}-#{constraint.last} KiB,
+        but it is #{actual_size} KiB
       LOG
     end.join(', ')
   end
 
   memoize \
   def unspecified_files
-    assets_and_size_in_kb.keys - CONSTRAINTS.keys
+    assets_and_size_in_kib.keys - CONSTRAINTS.keys
   end
 
   memoize \
   def nonexistent_files
-    CONSTRAINTS.keys - assets_and_size_in_kb.keys
+    CONSTRAINTS.keys - assets_and_size_in_kib.keys
   end
 
   def file_size_check_failure_message
