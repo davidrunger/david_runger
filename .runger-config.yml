@@ -6,4 +6,4 @@ spec-commands: |
   export POSTGRES_USER=david_runger POSTGRES_HOST=localhost
   set -x
   redis-cli -n 3 FLUSHDB
-  bin/run-tests
+  bin/ci/run-tests
