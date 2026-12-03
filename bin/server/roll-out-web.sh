@@ -23,7 +23,7 @@ scale_web() {
 }
 
 # If web is not already running, then start it.
-if ! docker compose ps -q web | grep -q . ; then
+if ! web_container_ids=$(docker compose ps -q web) || [[ -z "$web_container_ids" ]]; then
   docker compose up --detach --remove-orphans web
 fi
 
