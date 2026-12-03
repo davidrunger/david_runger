@@ -43,7 +43,7 @@ fi
 bin/server/run-release-tasks
 
 # If NGINX is not already running, then start it.
-if ! docker compose ps -q nginx | grep -q . ; then
+if ! nginx_container_ids=$(docker compose ps -q nginx) || [[ -z "$nginx_container_ids" ]]; then
   docker compose up --detach --remove-orphans nginx
 fi
 
