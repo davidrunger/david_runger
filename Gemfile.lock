@@ -270,14 +270,16 @@ GEM
       activerecord (>= 2)
       activesupport (>= 2)
       hashdiff
-    flipper (1.4.2)
+    flipper (1.5.0)
       concurrent-ruby (< 2)
-    flipper-redis (1.4.2)
-      flipper (~> 1.4.2)
-      redis (>= 3.0, < 6)
-    flipper-ui (1.4.2)
+      logger (< 2)
+      pstore (< 1)
+    flipper-redis (1.5.0)
+      flipper (~> 1.5.0)
+      redis (>= 3.0, < 7)
+    flipper-ui (1.5.0)
       erubi (>= 1.0.0, < 2.0.0)
-      flipper (~> 1.4.2)
+      flipper (~> 1.5.0)
       rack (>= 1.4, < 4)
       rack-protection (>= 1.5.3, < 5.0.0)
       rack-session (>= 1.0.2, < 3.0.0)
@@ -517,6 +519,7 @@ GEM
       coderay (~> 1.1)
       method_source (~> 1.0)
       reline (>= 0.6.0)
+    pstore (0.3.0)
     public_suffix (7.0.5)
     puma (8.1.3)
       nio4r (~> 2.0)
@@ -1009,9 +1012,9 @@ CHECKSUMS
   ffi (1.17.4-x86_64-linux-musl) sha256=3fdf9888483de005f8ef8d1cf2d3b20d86626af206cbf780f6a6a12439a9c49e
   fileutils (1.8.1) sha256=2d541a1ee34a9ed5c4f054be8fb819a26b5d654488a31dc8806917cf448b9cc3
   fixture_builder (0.5.2) sha256=58a63721f1932199894987f71ab28eb418f97fdeb62c34c9a29de8aed51b1605
-  flipper (1.4.2) sha256=dca7d65b5ec660b525b6c599e727219ac4994073c855b41b6656b2d91a9cb304
-  flipper-redis (1.4.2) sha256=a51124fcb1076ab289f8b2fd56cf1a8f901745657f1d6505be2ebf94ce18ca68
-  flipper-ui (1.4.2) sha256=d7b2fd886e922ba5e0c8240cbabd27163125b011a6c42e6dba509a1715540dee
+  flipper (1.5.0) sha256=0841c3ead0543f871ce70ad4b774ab5924e33dc85d0743c159b835fb1b49ec80
+  flipper-redis (1.5.0) sha256=32fcc244eddae83a501f23f3a29bf17e8daaa34dc449f2bc65c93040da02c031
+  flipper-ui (1.5.0) sha256=98e7cc03a048e81ed36f6b7d8188ef1a95442358d405909092efcda9fa67e2c0
   formtastic (6.0.0) sha256=c398906b65978fec3d045d6792f82cf9641f086ac9f17357b2b382f723126165
   formtastic_i18n (0.7.0) sha256=ecef51c9e9030c00f19e69d2483b77f4515c9587d74268b76cf4b6e7988c8e78
   freezolite (0.7.0) sha256=bc665ea47406ce4971a1cea4debde1675f467132f545d17b12ea7039acd19d3c
@@ -1121,6 +1124,7 @@ CHECKSUMS
   prosopite (2.5.0) sha256=48ed8b147d119c58ad7ea6dfb9ff7f6741053db3161dcc01ccd53b144f2fd689
   pry (0.16.1) sha256=d92d82c86e7f2dc34beec6d2892d5cf5ea517eea22eed3ceabb38ee62a98accc
   pry-byebug (3.10.1)
+  pstore (0.3.0) sha256=97888d57cdc8b99b3587dde5e1d01fc5ca4a9124dfeb2afb84e3dd982e78f829
   public_suffix (7.0.5) sha256=1a8bb08f1bbea19228d3bed6e5ed908d1cb4f7c2726d18bd9cadf60bc676f623
   puma (8.1.3) sha256=a12de11fb2f20f8a3ef25a5b1447eabe7142846719eeb9672ee8ec0705b8c3a8
   pundit (2.5.2) sha256=e374152baa24f90b630428293faf4b4c5468fc3cc010165f7d8fcb44ce108bbd
