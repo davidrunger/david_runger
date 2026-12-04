@@ -19,7 +19,7 @@
   ],
   "dependencies": {
     "@activeadmin/activeadmin": "4.0.0-beta23",
-    "@davidrunger/vue-model-explorer": "^0.3.3",
+    "@davidrunger/vue-model-explorer": "^0.3.5",
     "@element-plus/icons-vue": "^2.3.2",
     "@rails/actioncable": "^8.1.401",
     "@rails/ujs": "^7.1.600",
