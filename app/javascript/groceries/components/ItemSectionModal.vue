@@ -17,7 +17,7 @@ Modal(
           placeholder="Choose a section"
         )
           ElOption(
-            v-for="storeSection in storeSectionScheme.store_sections"
+            v-for="storeSection in helpers.sortByName(storeSectionScheme.store_sections)"
             :key="storeSection.id"
             :label="storeSection.name"
             :value="storeSection.id"
@@ -54,7 +54,7 @@ import { computed, ref, watch } from 'vue';
 import { object } from 'vue-types';
 
 import Modal from '@/components/Modal.vue';
-import { useGroceriesStore } from '@/groceries/store';
+import { helpers, useGroceriesStore } from '@/groceries/store';
 import type { Item } from '@/groceries/types';
 import { useModalStore } from '@/lib/modal/store';
 import type { Store } from '@/types';
