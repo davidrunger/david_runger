@@ -78,10 +78,13 @@ class Rack::Attack
         raise_on_missing: false,
       )
 
-      return false unless route
-      return true unless route[:controller] == 'blog' && route[:action] == 'assets'
-
-      existing_blog_asset?(request.path)
+      if !route
+        false
+      elsif route[:controller] == 'blog' && route[:action] == 'assets'
+        existing_blog_asset?(request.path)
+      else
+        true
+      end
     end
 
     def existing_blog_asset?(path)
