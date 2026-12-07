@@ -270,7 +270,7 @@ GEM
       activerecord (>= 2)
       activesupport (>= 2)
       hashdiff
-    flipper (1.5.0)
+    flipper (1.5.1)
       concurrent-ruby (< 2)
       logger (< 2)
       pstore (< 1)
@@ -1011,7 +1011,7 @@ CHECKSUMS
   ffi (1.17.4-x86_64-linux-musl) sha256=3fdf9888483de005f8ef8d1cf2d3b20d86626af206cbf780f6a6a12439a9c49e
   fileutils (1.8.1) sha256=2d541a1ee34a9ed5c4f054be8fb819a26b5d654488a31dc8806917cf448b9cc3
   fixture_builder (0.5.2) sha256=58a63721f1932199894987f71ab28eb418f97fdeb62c34c9a29de8aed51b1605
-  flipper (1.5.0) sha256=0841c3ead0543f871ce70ad4b774ab5924e33dc85d0743c159b835fb1b49ec80
+  flipper (1.5.1) sha256=7429c678580fafcbfd645e08398fea188bcfb191ad0de7a4957369ac0e847f5d
   flipper-redis (1.5.0) sha256=32fcc244eddae83a501f23f3a29bf17e8daaa34dc449f2bc65c93040da02c031
   flipper-ui (1.5.0) sha256=98e7cc03a048e81ed36f6b7d8188ef1a95442358d405909092efcda9fa67e2c0
   formtastic (6.0.0) sha256=c398906b65978fec3d045d6792f82cf9641f086ac9f17357b2b382f723126165
