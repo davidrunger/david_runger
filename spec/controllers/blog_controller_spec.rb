@@ -129,11 +129,12 @@ RSpec.describe(BlogController) do
           expect(response.body).to eq('')
         end
 
-        it 'reports via Rails.error' do
+        it 'reports via Rails.error at info severity' do
           allow(Rails.error).
             to receive(:report).
             with(
               BlogController::InvalidShowRequestFormat,
+              severity: :info,
               context: hash_including(request_format_symbol: :json),
             ).
             and_call_original
@@ -144,6 +145,7 @@ RSpec.describe(BlogController) do
             to have_received(:report).once.
             with(
               BlogController::InvalidShowRequestFormat,
+              severity: :info,
               context: hash_including(request_format_symbol: :json),
             )
         end

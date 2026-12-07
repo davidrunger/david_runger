@@ -46,6 +46,7 @@ class BlogController < ApplicationController
     else
       Rails.error.report(
         Error.new(InvalidShowRequestFormat),
+        severity: :info,
         context: { request_format_symbol: },
       )
 
