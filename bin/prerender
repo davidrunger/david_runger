@@ -28,7 +28,7 @@ class Prerenderer
 
       upload_prerender_to_s3(
         filename:,
-        body: html_for_prerendering("<!DOCTYPE html>\n#{@browser.body}"),
+        body: html_for_prerendering("<!DOCTYPE html>\n#{@browser.html}"),
       )
     rescue
       quit_browser
@@ -56,7 +56,7 @@ class Prerenderer
     # Give Chrome some time to parse the JavaScript and render the page content.
     found_expected_text = false
     15.times do
-      if @browser.body.include?(expected_text)
+      if @browser.html.include?(expected_text)
         found_expected_text = true
         break
       end
