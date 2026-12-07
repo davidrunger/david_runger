@@ -340,7 +340,7 @@ services:
     # https://github.com/bkuhl/redis-overcommit-on-host/blob/09215f160d59a7289ab3f4734f235659cdb8d269/Dockerfile
     command: ['sh', '-c', 'echo 1 > /mnt/vm/overcommit_memory']
     cpu_shares: 256
-    image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    image: alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
     restart: 'no'
     volumes:
       - /proc/sys/vm:/mnt/vm
