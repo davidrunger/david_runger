@@ -120,12 +120,27 @@ RSpec.describe('Rack::Attack') do
     end
 
     context 'when the request matches the blog assets route' do
+      # The `blog/` directory is not present in CI, so these examples build their own throwaway
+      # one (and point `Rails.root` at it) rather than depending on the real checkout. We also pin
+      # the banned fragments so that the examples don't depend on what's seeded in the database.
       let(:request) do
         Rack::Attack::Request.new(Rack::MockRequest.env_for(request_path))
       end
+      # `realpath` matters on macOS, where `/var` is a symlink to `/private/var`; without it the
+      # `start_with?` containment check in `existing_blog_asset?` could fail for spurious reasons.
+      let(:tmp_root) { Pathname.new(Dir.mktmpdir).realpath }
+
+      before do
+        FileUtils.mkdir_p(tmp_root.join('blog/images'))
+        FileUtils.touch(tmp_root.join('blog/images/fixture.jpg'))
+        allow(Rails).to receive(:root).and_return(tmp_root)
+        allow(Rack::Attack).to receive(:banned_path_fragments).and_return(Set['wp'])
+      end
+
+      after { FileUtils.remove_entry(tmp_root) }
 
       context 'when the asset exists' do
-        let(:request_path) { '/blog/images/davidrunger.jpg?wp=1' }
+        let(:request_path) { '/blog/images/fixture.jpg?wp=1' }
 
         it 'does not block the request' do
           expect(blocked_path?).to eq(false)
@@ -146,6 +161,12 @@ RSpec.describe('Rack::Attack') do
         Rack::Attack::Request.new(Rack::MockRequest.env_for(request_path))
       end
       let(:request_path) { '/blog/wp-in-urls-are-problematic' }
+
+      # Pin the banned fragments so that this example can't pass vacuously (i.e. because "wp"
+      # happens not to be banned in the current environment).
+      before do
+        allow(Rack::Attack).to receive(:banned_path_fragments).and_return(Set['wp'])
+      end
 
       it 'does not block the request' do
         expect(blocked_path?).to eq(false)
