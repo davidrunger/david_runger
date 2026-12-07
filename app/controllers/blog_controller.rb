@@ -3,6 +3,7 @@ class BlogController < ApplicationController
   class UnauthorizedBlogFileRequest < StandardError ; end
 
   BLOG_DIRECTORY = Rails.root.join('blog').to_s.freeze
+  SERVABLE_FILE_EXTENSIONS = %w[css html jpg js png xml].freeze
   SHOW_ACTION_PRESUMED_HTML_REQUEST_FORMATS = [nil, :html].freeze
   VALID_SHOW_ACTION_REQUEST_TYPES = [*SHOW_ACTION_PRESUMED_HTML_REQUEST_FORMATS, :xml].freeze
 
@@ -64,14 +65,14 @@ class BlogController < ApplicationController
     within_blog_directory =
       absolute_path == BLOG_DIRECTORY ||
       absolute_path.start_with?("#{BLOG_DIRECTORY}/")
+    file_extension = File.extname(absolute_path).delete_prefix('.')
 
-    if (
-      within_blog_directory &&
-        absolute_path.match?(/\.(css|jpg|js|png|xml)\z/)
-    )
-      send_file(absolute_path, **kwargs)
-    elsif within_blog_directory && absolute_path.end_with?('.html')
-      render(html: blog_html_with_additions(absolute_path))
+    if within_blog_directory && file_extension.in?(SERVABLE_FILE_EXTENSIONS)
+      if file_extension == 'html'
+        render(html: blog_html_with_additions(absolute_path))
+      else
+        send_file(absolute_path, **kwargs)
+      end
     else
       Rails.error.report(
         Error.new(UnauthorizedBlogFileRequest),

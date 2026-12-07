@@ -64,16 +64,39 @@ class Rack::Attack
       else
         fragments(fullpath).any? do |fragment|
           fragment.downcase.in?(Rack::Attack.banned_path_fragments)
-        end && !Rails.application.routes.recognize_path_with_request(
-          ActionDispatch::Request.new(request.env),
-          request.path,
-          {},
-          raise_on_missing: false,
-        )
+        end && !valid_route?(request)
       end
     end
 
     private
+
+    def valid_route?(request)
+      route = Rails.application.routes.recognize_path_with_request(
+        ActionDispatch::Request.new(request.env),
+        request.path,
+        {},
+        raise_on_missing: false,
+      )
+
+      if !route
+        false
+      elsif route[:controller] == 'blog' && route[:action] == 'assets'
+        existing_blog_asset?(request.path)
+      else
+        true
+      end
+    end
+
+    def existing_blog_asset?(path)
+      relative_path = path.sub(%r{\A/*}, '')
+      blog_directory = Rails.root.join('blog').realpath
+      absolute_path = Rails.root.join(relative_path).realpath
+      absolute_path.file? &&
+        absolute_path.to_s.start_with?("#{blog_directory}/") &&
+        File.extname(absolute_path).delete_prefix('.').in?(BlogController::SERVABLE_FILE_EXTENSIONS)
+    rescue Errno::ENOENT, Errno::ENOTDIR
+      false
+    end
 
     def fragments(fullpath)
       fullpath.
