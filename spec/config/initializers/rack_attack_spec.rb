@@ -119,6 +119,39 @@ RSpec.describe('Rack::Attack') do
       end
     end
 
+    context 'when the request matches the blog assets route' do
+      let(:request) do
+        Rack::Attack::Request.new(Rack::MockRequest.env_for(request_path))
+      end
+
+      context 'when the asset exists' do
+        let(:request_path) { '/blog/images/davidrunger.jpg?wp=1' }
+
+        it 'does not block the request' do
+          expect(blocked_path?).to eq(false)
+        end
+      end
+
+      context 'when the asset does not exist' do
+        let(:request_path) { '/blog/wp-includes/wlwmanifest.xml' }
+
+        it 'blocks the request' do
+          expect(blocked_path?).to eq(true)
+        end
+      end
+    end
+
+    context 'when the request matches a different route' do
+      let(:request) do
+        Rack::Attack::Request.new(Rack::MockRequest.env_for(request_path))
+      end
+      let(:request_path) { '/blog/wp-in-urls-are-problematic' }
+
+      it 'does not block the request' do
+        expect(blocked_path?).to eq(false)
+      end
+    end
+
     context "when the request path starts with '/sidekiq/'" do
       let(:request_path) { '/sidekiq/app.css' }
 
