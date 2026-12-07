@@ -51,7 +51,7 @@ class Prerenderer
   end
 
   def render_page_content(url:, expected_text:)
-    @browser.goto(url)
+    @browser.go_to(url)
 
     # Give Chrome some time to parse the JavaScript and render the page content.
     found_expected_text = false
