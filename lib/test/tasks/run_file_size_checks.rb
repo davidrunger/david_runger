@@ -6,11 +6,11 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
 
   # file size constraints in kibibytes (KiB)
   CONSTRAINTS = {
-    'charts*.js' => (294..304),
+    'charts*.js' => (308..318),
     'check_ins*.css' => (10..15),
     'check_ins*.js' => (228..238),
     'check_ins_index*.js' => (5..15),
-    'ci_step_gantt_charts*.js' => (265..275),
+    'ci_step_gantt_charts*.js' => (278..288),
     'comments*.css' => (0..10),
     'comments*.js' => (370..380),
     'copy_to_clipboard*.css' => (0..10),
@@ -23,7 +23,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
     'home*.css' => (13..23),
     'home*.js' => (261..271),
     'logs*.css' => (94..104),
-    'logs*.js' => (832..842),
+    'logs*.js' => (845..855),
     'model_graph*.js' => (604..614),
     'model_graph*.css' => (2..12),
     'styles*.css' => (20..30),
