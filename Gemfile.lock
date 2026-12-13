@@ -212,7 +212,7 @@ GEM
     cuprite (1.0)
       capybara (~> 3.0)
       ferrum (~> 1.0)
-    database_consistency (3.1.3)
+    database_consistency (3.1.4)
       activerecord (>= 3.2)
     date (3.6.0)
     devise (5.0.4)
@@ -982,7 +982,7 @@ CHECKSUMS
   crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
-  database_consistency (3.1.3) sha256=352dbdbb93519f17f955addca951eaa7f7b0bf13aae0d8e30b54e656aa92f66e
+  database_consistency (3.1.4) sha256=4d587076801a42e16817ad3d4e7c79841bdf08fa1bbce76c8eb180d66f72e8ef
   date (3.6.0) sha256=18ac945c4e24ebd93534f8eab8c2fd8c5604b3e977105b3798d62a1e8d27b580
   devise (5.0.4) sha256=d605f2b85854e74e56ee789e2d398702bc2d06e6bcd894717a670a3199c74cc1
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
