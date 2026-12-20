@@ -1,5 +1,8 @@
 <template lang="pug">
-form.item-form.flex.items-center.gap-3(@submit.prevent)
+form.item-form.flex.items-center.gap-3(
+  @submit.prevent
+  @keydown.capture="handleKeydown"
+)
   .add-item-icon.flex.shrink-0.items-center.justify-center
     PlusIcon(size="19")
   ElAutocomplete.item-name-input.w-full(
@@ -135,6 +138,34 @@ function itemSuggestions(
   suggestions.push(...matchingSuggestions);
 
   callback(suggestions);
+}
+
+function handleKeydown(event: KeyboardEvent): void {
+  if (event.key !== 'Home' && event.key !== 'End') return;
+
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
+
+  // Element Plus uses these keys for suggestion navigation and prevents the native caret movement.
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  const selectionStart = input.selectionStart ?? 0;
+  const selectionEnd = input.selectionEnd ?? selectionStart;
+  const selectionAnchor =
+    input.selectionDirection === 'backward' ? selectionEnd : selectionStart;
+
+  if (event.shiftKey) {
+    if (event.key === 'Home') {
+      input.setSelectionRange(0, selectionAnchor, 'backward');
+    } else {
+      input.setSelectionRange(selectionAnchor, input.value.length, 'forward');
+    }
+    return;
+  }
+
+  const position = event.key === 'Home' ? 0 : input.value.length;
+  input.setSelectionRange(position, position);
 }
 
 async function selectSuggestion(
