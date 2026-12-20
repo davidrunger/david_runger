@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  class MissingTemplateError < StandardError; end
+
   include Bootstrappable
   include BrowserSupportCheckable
   include Classable
@@ -29,6 +31,7 @@ class ApplicationController < ActionController::Base
   after_action :verify_authorized, unless: :skip_authorization?
 
   rescue_from(*AUTHORIZATION_ERROR_MESSAGES.keys, with: :user_not_authorized)
+  rescue_from ActionView::MissingTemplate, with: :render_missing_template
 
   class << self
     def require_admin_user!
@@ -160,6 +163,20 @@ class ApplicationController < ActionController::Base
 
   def render_json_error(message = 'There was a problem with your request', status = 400)
     render json: { error: message }, status:
+  end
+
+  def render_missing_template(exception)
+    Rails.error.report(
+      Error.new(MissingTemplateError, 'A requested template is unavailable'),
+      severity: :info,
+      context: {
+        missing_template: exception.message,
+        path: request.path,
+        request_format: request.format.to_s,
+      },
+    )
+
+    head :not_acceptable
   end
 
   def user_not_authorized(exception)
