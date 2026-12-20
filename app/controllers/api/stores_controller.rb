@@ -26,8 +26,13 @@ class Api::StoresController < Api::BaseController
 
   def create
     authorize(Store)
-    @store = current_user.stores.build(store_params.merge(viewed_at: Time.current))
-    if @store.save
+    @store = current_user.stores.build
+    save_result =
+      Stores::Save.new!(
+        store: @store,
+        attributes: store_params.merge(viewed_at: Time.current),
+      ).run
+    if save_result.success?
       render_schema_json(@store.serializer(current_user:), status: :created)
     else
       render json: { errors: @store.errors.full_messages }, status: :unprocessable_content
@@ -36,7 +41,9 @@ class Api::StoresController < Api::BaseController
 
   def update
     authorize(@store)
-    if @store.update(store_params)
+    save_result =
+      Stores::Save.new!(store: @store, attributes: store_params).run
+    if save_result.success?
       render_schema_json(@store.serializer(current_user:))
     else
       render json: { errors: @store.errors.to_hash }, status: :unprocessable_content

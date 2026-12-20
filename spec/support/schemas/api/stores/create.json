@@ -21,6 +21,9 @@
         "private": {
           "type": "boolean"
         },
+        "slug": {
+          "type": "string"
+        },
         "viewed_at": {
           "type": "string",
           "format": "date-time"
@@ -56,6 +59,7 @@
         "notes",
         "own_store",
         "private",
+        "slug",
         "section_configuration",
         "viewed_at"
       ],

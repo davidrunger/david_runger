@@ -9,6 +9,7 @@ export interface StoreCreateResponse {
     own_store:                boolean;
     private:                  boolean;
     section_configuration:    StoreSectionConfiguration | null;
+    slug:                     string;
     viewed_at:                string;
 }
 

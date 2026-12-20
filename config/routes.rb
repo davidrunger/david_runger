@@ -23,7 +23,19 @@ Rails.application.routes.draw do
 
   get 'emoji-picker', to: 'emoji_picker#index'
 
-  get 'groceries', to: 'groceries#index'
+  get 'groceries', to: 'groceries#index', as: :groceries
+  get(
+    'groceries/spouse/:slug',
+    to: 'groceries#index',
+    as: :spouse_groceries,
+    defaults: { store_owner: 'spouse' },
+  )
+  get(
+    'groceries/:slug',
+    to: 'groceries#index',
+    as: :store_groceries,
+    defaults: { store_owner: 'current_user' },
+  )
   get 'workouts', to: 'workouts#index'
   get 'workout', to: redirect('workouts')
   resources :logs, only: %i[index], param: :slug do

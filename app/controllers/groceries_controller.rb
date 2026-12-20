@@ -12,6 +12,18 @@ class GroceriesController < ApplicationController
 
     spouse = current_user.spouse
 
+    # These routes match any slug, so verify that it identifies an accessible store.
+    store_slug = request.path_parameters[:slug]
+    if store_slug
+      store_scope =
+        if request.path_parameters[:store_owner] == 'spouse'
+          spouse ? spouse.stores.where.not(private: true) : Store.none
+        else
+          current_user.stores
+        end
+      store_scope.find_by!(slug: store_slug)
+    end
+
     bootstrap(
       current_user: UserSerializer::Basic.new(current_user),
       spouse: spouse && UserSerializer::Basic.new(spouse),

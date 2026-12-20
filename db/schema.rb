@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_08_190246) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_175327) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -554,7 +554,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_08_190246) do
     t.datetime "viewed_at", precision: nil, null: false
     t.text "notes"
     t.boolean "private", default: false, null: false
+    t.string "slug", null: false
     t.index ["user_id", "name"], name: "index_stores_on_user_id_and_name", unique: true
+    t.index ["user_id", "slug"], name: "index_stores_on_user_id_and_slug", unique: true
   end
 
   create_table "text_log_entry_data", force: :cascade do |t|

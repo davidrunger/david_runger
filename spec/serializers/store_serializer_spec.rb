@@ -7,6 +7,7 @@
 #  name       :string           not null
 #  notes      :text
 #  private    :boolean          default(FALSE), not null
+#  slug       :string           not null
 #  updated_at :datetime         not null
 #  user_id    :bigint           not null
 #  viewed_at  :datetime         not null
@@ -14,6 +15,7 @@
 # Indexes
 #
 #  index_stores_on_user_id_and_name  (user_id,name) UNIQUE
+#  index_stores_on_user_id_and_slug  (user_id,slug) UNIQUE
 #
 RSpec.describe(StoreSerializer) do
   subject(:store_serializer) do
