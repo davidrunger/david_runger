@@ -19,7 +19,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
     'emoji_picker*.js' => (358..368),
     'google_sign_in_button*.js' => (1..11),
     'groceries*.css' => (98..108),
-    'groceries*.js' => (475..485),
+    'groceries*.js' => (501..511),
     'home*.css' => (13..23),
     'home*.js' => (261..271),
     'logs*.css' => (94..104),

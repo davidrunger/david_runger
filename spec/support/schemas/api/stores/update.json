@@ -18,6 +18,9 @@
         "private": {
           "type": "boolean"
         },
+        "slug": {
+          "type": "string"
+        },
         "items": {
           "type": "array",
           "items": {
@@ -56,6 +59,7 @@
         "notes",
         "own_store",
         "private",
+        "slug",
         "section_configuration",
         "viewed_at"
       ],

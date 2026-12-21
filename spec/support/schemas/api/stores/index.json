@@ -41,6 +41,9 @@
         "private": {
           "type": "boolean"
         },
+        "slug": {
+          "type": "string"
+        },
         "viewed_at": {
           "anyOf": [
             {
@@ -77,6 +80,7 @@
         "notes",
         "own_store",
         "private",
+        "slug",
         "section_configuration",
         "viewed_at"
       ],

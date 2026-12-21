@@ -11,6 +11,7 @@ const store: Store = {
   item_section_assignments: [],
   items: [],
   name: 'Costco',
+  slug: 'costco',
   notes: null,
   own_store: true,
   private: false,

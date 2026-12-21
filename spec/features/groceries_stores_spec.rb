@@ -76,7 +76,11 @@ RSpec.describe 'Groceries app' do
         fill_in('Spouse email', with: Faker::Internet.email)
         click_on('Submit')
 
-        expect(page).to have_current_path(groceries_path)
+        expect(page).to have_current_path(
+          store_groceries_path(
+            slug: user.stores.reorder(viewed_at: :desc).first!.slug,
+          ),
+        )
         expect(page).to have_vue_toast('Invitation sent.')
       end
     end

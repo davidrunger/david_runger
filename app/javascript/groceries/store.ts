@@ -92,6 +92,22 @@ function canonicalizeStoreItems(stores: Array<Store>): void {
   }
 }
 
+export function routeForStore(store: Pick<Store, 'own_store' | 'slug'>) {
+  return {
+    name: store.own_store ? 'groceries-store' : 'groceries-spouse-store',
+    params: { slug: store.slug },
+  };
+}
+
+function mostRecentlyViewedStore(stores: Array<Store>): Store | undefined {
+  return last(
+    sortBy(
+      stores.filter((store) => store.viewed_at),
+      ['viewed_at'],
+    ),
+  );
+}
+
 export const helpers = {
   sortByName<T>(objects: Array<Nameable & T>): Array<T> {
     return sortBy(objects, [(object) => object.name.toLowerCase()]);
@@ -180,6 +196,9 @@ export const useGroceriesStore = defineStore('groceries', {
           toastErrors(newStoreData.errors);
         } else if (newStoreData) {
           this.own_stores.unshift(newStoreData);
+          if (this.router.currentRoute.value.name === 'groceries-index') {
+            void this.router.replace(routeForStore(newStoreData));
+          }
           return true;
         }
       } finally {
@@ -242,6 +261,8 @@ export const useGroceriesStore = defineStore('groceries', {
     },
 
     deleteStore({ store: deletedStore }: { store: Store }) {
+      const wasCurrentStore = this.currentStore === deletedStore;
+
       for (const item of deletedStore.items) {
         item.store_ids = item.store_ids.filter(
           (storeId) => storeId !== deletedStore.id,
@@ -250,6 +271,17 @@ export const useGroceriesStore = defineStore('groceries', {
       this.own_stores = this.own_stores.filter(
         (store) => store !== deletedStore,
       );
+
+      if (wasCurrentStore) {
+        const currentStore =
+          mostRecentlyViewedStore(this.allStores) || this.own_stores[0];
+        void this.router.replace(
+          currentStore ?
+            routeForStore(currentStore)
+          : { name: 'groceries-index' },
+        );
+      }
+
       http.delete(api_store_path(deletedStore.id));
     },
 
@@ -513,8 +545,10 @@ export const useGroceriesStore = defineStore('groceries', {
     },
 
     selectStore({ store }: { store: Store }) {
-      // update the store's viewed_at time so that it will become the `currentStore`
+      // Keep the base route's default store in sync with the most recent selection.
       store.viewed_at = new Date().toISOString();
+
+      void this.router.push(routeForStore(store));
 
       // emit event so sidebar can collapse if on mobile
       emit('groceries:store-selected');
@@ -583,11 +617,22 @@ export const useGroceriesStore = defineStore('groceries', {
         private?: boolean;
       };
     }) {
+      const wasCurrentStore = this.currentStore === store;
+      const previousSlug = store.slug;
       const updatedStoreData = await http.patch<
-        Intersection<Store, StoreUpdateResponse>
+        Intersection<Store, StoreUpdateResponse> | ObjectWithErrors
       >(api_store_path(store.id), { store: attributes });
 
+      if (isObjectWithErrors(updatedStoreData)) {
+        toastErrors(updatedStoreData.errors);
+        return;
+      }
+
       typesafeAssign(store, updatedStoreData);
+
+      if (wasCurrentStore && previousSlug !== store.slug) {
+        void this.router.replace(routeForStore(store));
+      }
     },
 
     async zeroItemsInCart() {
@@ -615,13 +660,17 @@ export const useGroceriesStore = defineStore('groceries', {
     currentStore(): Store | null {
       if (!this.own_stores) return null;
 
+      const { name: routeName, params } = this.router.currentRoute.value;
+      if (typeof params.slug === 'string') {
+        const stores =
+          routeName === 'groceries-spouse-store' ?
+            this.spouse_stores
+          : this.own_stores;
+        return stores.find((store) => store.slug === params.slug) || null;
+      }
+
       return (
-        last(
-          sortBy(
-            this.allStores.filter((store) => store.viewed_at),
-            ['viewed_at'],
-          ),
-        ) || this.own_stores[0]
+        mostRecentlyViewedStore(this.allStores) || this.own_stores[0] || null
       );
     },
 

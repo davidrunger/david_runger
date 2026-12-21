@@ -13,6 +13,16 @@ RSpec.describe(GroceriesController) do
         get_index
         expect(assigns[:bootstrap_data].as_json['spouse_stores']).to eq([])
       end
+
+      context 'when requesting a spouse store' do
+        subject(:get_index) do
+          get(:index, params: { store_owner: 'spouse', slug: 'not-there' })
+        end
+
+        it 'raises RecordNotFound' do
+          expect { get_index }.to raise_error(ActiveRecord::RecordNotFound)
+        end
+      end
     end
   end
 end

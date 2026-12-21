@@ -221,8 +221,8 @@ RSpec.describe 'Groceries app' do
       it 'creates and reuses one layout for identically named stores during setup' do
         store = user.stores.reorder(:viewed_at).last!
         spouse_store = user.spouse.stores.find_by!(private: false)
-        store.update!(name: 'Costco')
-        spouse_store.update!(name: 'Costco')
+        store.update!(name: 'Costco', slug: 'costco')
+        spouse_store.update!(name: 'Costco', slug: 'costco')
         store_section_configurations(:store_section_configuration).destroy!
 
         visit groceries_path

@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia';
 
 import type { Item } from '@/groceries/types';
 import { http } from '@/lib/http';
+import { createRouterMock } from '@/test/routerMock';
 import type { Store } from '@/types';
 
 vi.mock('@/lib/http', () => ({
@@ -17,6 +18,7 @@ const storeData: Store = {
   id: 1,
   items: [],
   name: 'Groceries',
+  slug: 'groceries',
   notes: null,
   own_store: true,
   private: false,
@@ -46,6 +48,7 @@ describe('useGroceriesStore', () => {
     vi.resetAllMocks();
     setActivePinia(createPinia());
     groceriesStore = useGroceriesStore();
+    groceriesStore.router = createRouterMock();
     item = { ...itemData, store_ids: [...itemData.store_ids] };
     groceriesStore.own_stores = [{ ...storeData, items: [item] }];
     groceriesStore.spouse_stores = [];
