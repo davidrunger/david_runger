@@ -59,7 +59,7 @@ describe('Groceries', () => {
     const pinia = createPinia();
     setActivePinia(pinia);
     const groceriesStore = useGroceriesStore();
-    groceriesStore.router = createRouterMock();
+    groceriesStore.router = createRouterMock('groceries-index');
     const pullStoreData = vi
       .spyOn(groceriesStore, 'pullStoreData')
       .mockResolvedValue();
@@ -83,7 +83,7 @@ describe('Groceries', () => {
     const pinia = createPinia();
     setActivePinia(pinia);
     const groceriesStore = useGroceriesStore();
-    groceriesStore.router = createRouterMock();
+    groceriesStore.router = createRouterMock('groceries-index');
     groceriesStore.incrementPendingRequests();
     const { unmount } = render(Groceries, { global: { plugins: [pinia] } });
 

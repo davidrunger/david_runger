@@ -48,7 +48,7 @@ describe('useGroceriesStore', () => {
     vi.resetAllMocks();
     setActivePinia(createPinia());
     groceriesStore = useGroceriesStore();
-    groceriesStore.router = createRouterMock();
+    groceriesStore.router = createRouterMock('groceries-index');
     item = { ...itemData, store_ids: [...itemData.store_ids] };
     groceriesStore.own_stores = [{ ...storeData, items: [item] }];
     groceriesStore.spouse_stores = [];
