@@ -2,6 +2,8 @@ import { render } from '@testing-library/vue';
 import { createPinia, setActivePinia } from 'pinia';
 import type { Component } from 'vue';
 
+import { createRouterMock } from '@/test/routerMock';
+
 const { createSubscription, unsubscribe } = vi.hoisted(() => {
   const unsubscribe = vi.fn();
 
@@ -57,6 +59,7 @@ describe('Groceries', () => {
     const pinia = createPinia();
     setActivePinia(pinia);
     const groceriesStore = useGroceriesStore();
+    groceriesStore.router = createRouterMock();
     const pullStoreData = vi
       .spyOn(groceriesStore, 'pullStoreData')
       .mockResolvedValue();
@@ -80,6 +83,7 @@ describe('Groceries', () => {
     const pinia = createPinia();
     setActivePinia(pinia);
     const groceriesStore = useGroceriesStore();
+    groceriesStore.router = createRouterMock();
     groceriesStore.incrementPendingRequests();
     const { unmount } = render(Groceries, { global: { plugins: [pinia] } });
 
