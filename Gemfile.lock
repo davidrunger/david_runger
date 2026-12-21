@@ -137,8 +137,8 @@ GEM
     annotaterb (4.26.0)
       activerecord (>= 6.0.0)
       activesupport (>= 6.0.0)
-    anonymous_loader (0.1.5)
-      version_gem (~> 1.1, >= 1.1.17)
+    anonymous_loader (0.1.6)
+      version_gem (~> 1.1, >= 1.1.18)
     arbre (2.2.2)
       activesupport (>= 7.0)
     ast (2.4.3)
@@ -940,7 +940,7 @@ CHECKSUMS
   alba (4.0.3) sha256=ad9b87b3fa90051504d89c8739a1a3ce8c0db1388eba8b5dad2c2cfac2d897c7
   amazing_print (3.0.0) sha256=2ceb5886e9b3593a7af357eb819b198fe65c982a30cda37914ccef30ba346bbe
   annotaterb (4.26.0) sha256=f884a1cca92f7894b8b9efc1505cad597e6b666ed4295037ee7f5a34a33c9516
-  anonymous_loader (0.1.5) sha256=c96a4a1b5f49f320037fae63e931ac15b3823686e4f0ee6f24f75a0ade4227cb
+  anonymous_loader (0.1.6) sha256=488e71cc493bdd0e931379c2ec3e1d0d7e5bf0f7901a8f58504cef29136aabad
   arbre (2.2.2) sha256=e4b04aaf27c3463bc1633981ce79214a5850fe5d841a229538e24b6a8eb2a393
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   attr_extras (7.1.0) sha256=d96fc9a9dd5d85ba2d37762440a816f840093959ae26bb90da994c2d9f1fc827
