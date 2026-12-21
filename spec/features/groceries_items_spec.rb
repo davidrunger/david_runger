@@ -35,6 +35,7 @@ RSpec.describe 'Groceries app' do
           click_on('Save')
         end
 
+        expect(page).not_to have_modal_heading("Edit notes for #{store.name}")
         expect(page).not_to have_text(updated_store_notes)
         expect(store.reload.notes).to eq(updated_store_notes)
 
