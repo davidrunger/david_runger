@@ -143,8 +143,8 @@ GEM
       activesupport (>= 7.0)
     ast (2.4.3)
     attr_extras (7.1.0)
-    auth-sanitizer (0.2.6)
-      version_gem (~> 1.1, >= 1.1.17)
+    auth-sanitizer (0.2.7)
+      version_gem (~> 1.1, >= 1.1.18)
     aws-eventstream (1.4.1)
     aws-partitions (1.1321.0)
     aws-sdk-core (3.276.0)
@@ -944,7 +944,7 @@ CHECKSUMS
   arbre (2.2.2) sha256=e4b04aaf27c3463bc1633981ce79214a5850fe5d841a229538e24b6a8eb2a393
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   attr_extras (7.1.0) sha256=d96fc9a9dd5d85ba2d37762440a816f840093959ae26bb90da994c2d9f1fc827
-  auth-sanitizer (0.2.6) sha256=fa06cf71ec4e235374205471cd26c2f8d30156ae90d2483b48a1d622fa52e233
+  auth-sanitizer (0.2.7) sha256=10debfbd669595cf980a2fe21455db31d1bdd42ea4c77478f7a5d4755cb3b5c9
   aws-eventstream (1.4.1) sha256=ceb6a99c61df4bb00344e54aed0351574beca24f87a0d1487d1d2ed80929ce96
   aws-partitions (1.1321.0) sha256=a3fe31d892cbbfbbabdafbc979909ddb89f4f790b65a3ce2fa4b057019e187ef
   aws-sdk-core (3.276.0) sha256=afc105ba3a816c414b5df3d1c30ae4b38d8bb64783d425859fa51f4e06bd1108
