@@ -22,7 +22,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
     'groceries*.js' => (501..511),
     'home*.css' => (13..23),
     'home*.js' => (261..271),
-    'logs*.css' => (109..119),
+    'logs*.css' => (99..109),
     'logs*.js' => (845..855),
     'model_graph*.js' => (604..614),
     'model_graph*.css' => (2..12),
