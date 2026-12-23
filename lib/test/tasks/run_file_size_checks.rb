@@ -22,7 +22,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
     'groceries*.js' => (501..511),
     'home*.css' => (13..23),
     'home*.js' => (261..271),
-    'logs*.css' => (94..104),
+    'logs*.css' => (109..119),
     'logs*.js' => (845..855),
     'model_graph*.js' => (604..614),
     'model_graph*.css' => (2..12),
@@ -31,7 +31,7 @@ class Test::Tasks::RunFileSizeChecks < Pallets::Task
     'ujs*.js' => (10..20),
     'vue_playground*.css' => (0..10),
     'vue_playground*.js' => (77..87),
-    'workout*.css' => (41..51),
+    'workout*.css' => (47..57),
     'workout*.js' => (261..271),
   }.freeze
 
