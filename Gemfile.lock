@@ -485,7 +485,7 @@ GEM
     pg (1.7.1-x86_64-linux-musl)
     pg_query (18.1.0)
       google-protobuf (>= 4.34.0)
-    pghero (4.1.0)
+    pghero (4.1.1)
       activerecord (>= 7.2)
     pp (0.6.4)
       prettyprint
@@ -1100,7 +1100,7 @@ CHECKSUMS
   pg (1.7.1-x86_64-linux) sha256=38fb454ea0858eb76585c93807bfc4c7660d8edca7f098cdb422368511ba5c2f
   pg (1.7.1-x86_64-linux-musl) sha256=989fede0ee7968e1254533c7e72aead89bdf82b7e8bc0d2e437b75d82b24b968
   pg_query (18.1.0) sha256=60eb8aa4774d0b978646e573b1be041665e0a61119fbb3655249c848a7643a6c
-  pghero (4.1.0) sha256=e8000515afa825171c27648a1deae267864e054348efe2720d9186c2d2dac3de
+  pghero (4.1.1) sha256=8a5d4f7b628eb677d7abf606239e40f40d1756db526835503b0618e61622751f
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
