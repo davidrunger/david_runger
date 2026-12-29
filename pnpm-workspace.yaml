@@ -13,3 +13,6 @@ overrides:
 update:
   ignoreDeps:
     - typescript
+permissions:
+  vue-router:
+    skills: true
