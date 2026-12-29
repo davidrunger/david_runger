@@ -90,31 +90,6 @@ module JsonSchemasToTypescript
         types_path,
         content_to_write,
       )
-
-      # Work around this bug in quicktype 26.0.0. The fix is merged but unreleased:
-      # https://github.com/glideapps/quicktype/pull/3031
-      if JSON.parse(File.read(schema_path))['type'] == 'array'
-        file_content = File.read(types_path)
-
-        main_interface =
-          file_content.
-            match(
-              /^export interface (?<main_interface>\w+) {/,
-            )['main_interface']
-
-        main_interface_element_name = "#{main_interface}Element"
-
-        file_content.gsub!(
-          /^export interface #{main_interface} {/,
-          "interface #{main_interface_element_name} {",
-        )
-
-        File.write(types_path, <<~JS)
-          export type #{main_interface} = Array<#{main_interface_element_name}>
-
-          #{file_content.rstrip}
-        JS
-      end
     end
 
     def generate_types_files(schema_paths)
