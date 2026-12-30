@@ -1,6 +1,6 @@
 ARG RUBY_VERSION
 # Update this digest when `.ruby-version` or the base image variant changes.
-FROM rubylang/ruby:$RUBY_VERSION-resolute@sha256:9dd651f8b39a611e976730453f35bf1d35f0bba81dce93e5ffe2186f0e328557 AS base
+FROM rubylang/ruby:$RUBY_VERSION-resolute@sha256:75ee7cbb14c4d7b82279ddbd0894464dc486c644d30eed9b1d0aada4bacc9c06 AS base
 
 ARG RUBY_VERSION
 ENV RUBY_VERSION=${RUBY_VERSION}
