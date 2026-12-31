@@ -26,7 +26,7 @@ GIT
 
 GIT
   remote: https://github.com/davidrunger/typelizer.git
-  revision: 23b5ad0ccdfc6800306744023a902e341b10ffeb
+  revision: 94c3b85851be6b06f2fd910df0f9a54b6e3ed6a5
   specs:
     typelizer (0.3.0)
       railties (>= 6.0.0)
