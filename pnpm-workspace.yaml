@@ -16,6 +16,3 @@ update:
 permissions:
   vue-router:
     skills: true
-minimumReleaseAgeExclude:
-  - minimatch@11.0.25
-  - '@isaacs/nonrecursive-glob-match@1.1.13'
